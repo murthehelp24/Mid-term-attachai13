@@ -8,13 +8,27 @@ function TodoList() {
   const headerStyles = 'text-4xl bg-stone-700 p-4 pl-6 py-3 mx-2 rounded-xl text-white'
 
   const [user, setUser] = useState([])
+  const [formData, setFormData] = useState({
+    content: ''
+  })
+
   const token = userUserStore((state) => state.token)
   // console.log(token)
 
+    const hdlChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const hdlSubmit = async (e)=> {
+    e.preventDefault()
+    const resp = await axios.post('https://drive-accessible-pictures-send.trycloudflare.com/todos/13', formData)
+    console.log(resp.data)
+  }
+  
   useEffect(() => {
     fetchUser()
   }, [])
-
 
   async function fetchUser() {
     try {
@@ -24,24 +38,27 @@ function TodoList() {
             Authorization: `Bearer ${token}`
           }
         })
-      console.log("res", res)
+      // console.log("res", res)
       setUser(res.data)
     } catch (error) {
-      console.log(error)
+      // console.log(error)
     }
   }
   // const {data} = res
-  console.log(user)
+  // console.log(user)
 
   return (
     <div>
       <p className={headerStyles}>To do list Page</p>
       <div className='w-full flex flex-col justify-center items-center mt-40'>
-        <form className='flex flex-col justify-center bg-gray-800 w-130 p-9 rounded-xl '>
+        <form onSubmit={hdlSubmit} className='flex flex-col justify-center bg-gray-800 w-130 p-9 rounded-xl '>
           <h1 className='text-4xl font-bold text-white mb-6'>My Todo</h1>
           <div className='flex justify-between gap-4'>
             <input type="text"
               placeholder='new task'
+              name='content'
+              value={formData.content}
+              onChange={hdlChange}
               className='text-gray-300 w-full pl-2'
             />
 
