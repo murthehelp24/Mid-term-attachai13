@@ -9,6 +9,10 @@ function Login() {
   const btnStyles = 'bg-gray-500 p-3 rounded-lg my-3 text-gray-800 '
   const hoverStyles = "transition-all duration-150 active:translate-y-1 active:shadow-inner hover:scale-110 active:scale-95 cursor-pointer"
   const headerStyles = 'text-4xl bg-stone-700 p-4 pl-6 py-3 mx-2 rounded-xl text-white'
+  const flexBox = 'flex flex-col justify-center items-center h-screen'
+  const formStyles = 'flex flex-col justify-center bg-gray-800 w-150 p-9 rounded-xl'
+
+
 
 
   const [formLogin, setFormLogin] = useState({
@@ -43,9 +47,9 @@ function Login() {
   return (
     <div>
       <p className={headerStyles}>Login Page</p>
-      <div className='w-full flex flex-col justify-center items-center mt-40'>
+      <div className={flexBox}>
         <form onSubmit={hdlSubmit}
-          className='flex flex-col justify-center bg-gray-800 w-130 p-9 rounded-xl '>
+          className={formStyles}>
           <h1 className='text-4xl font-bold text-white mb-4'>Welcome</h1>
 
           <input type="text"
